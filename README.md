@@ -19,7 +19,7 @@ FindIt is a responsive school lost-and-found web app built with Next.js App Rout
 2. Install dependencies:
 
    ```bash
-   npm install
+   pnpm install
    ```
 
 3. Copy `.env.example` to `.env.local` and add a Supabase project URL plus publishable/anon key.
@@ -27,7 +27,7 @@ FindIt is a responsive school lost-and-found web app built with Next.js App Rout
 5. Start the development server:
 
    ```bash
-   npm run dev
+   pnpm dev
    ```
 
 Without Supabase credentials, the public browse and landing pages work with demo content. Sign-in, report submission, dashboard data, and storage uploads require a configured Supabase project and cannot be tested locally until credentials are provided.
