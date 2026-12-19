@@ -2,6 +2,5 @@
 @layer theme, base, mui, components, utilities;
 @import "tailwindcss";
 
-* { box-sizing: border-box; }
 body { margin: 0; }
 .text-balance { text-wrap: balance; }
