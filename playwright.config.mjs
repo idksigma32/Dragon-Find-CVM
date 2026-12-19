@@ -8,9 +8,6 @@ export default defineConfig({
   use: {
     baseURL: "http://127.0.0.1:3000",
     trace: "retain-on-failure",
-    launchOptions: {
-      executablePath: "/home/codespace/.cache/ms-playwright/chromium-1248/chrome-linux64/chrome",
-    },
   },
   webServer: {
     command: "pnpm dev",
