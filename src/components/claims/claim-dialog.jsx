@@ -14,7 +14,7 @@ export function ClaimDialog({ itemId, open, onClose }) {
   }
   return <Dialog open={open} onClose={onClose} fullWidth>
     <DialogTitle>Verify ownership</DialogTitle>
-    <DialogContent><Typography color="text.secondary" mb={2}>Share a private detail that only the owner would know.</Typography>
+    <DialogContent><Typography color="text.secondary" sx={{ mb: 2 }}>Share a private detail that only the owner would know.</Typography>
       <TextField autoFocus fullWidth multiline minRows={4} label="Ownership details" value={details} onChange={(e) => setDetails(e.target.value)} error={Boolean(error)} helperText={error} />
     </DialogContent><DialogActions><Button onClick={onClose}>Cancel</Button><Button variant="contained" onClick={submit}>Submit claim</Button></DialogActions>
   </Dialog>;
