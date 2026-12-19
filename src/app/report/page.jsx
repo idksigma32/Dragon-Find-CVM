@@ -20,7 +20,11 @@ export default function ReportPage() {
   const router = useRouter();
   const { items } = useMockData();
   const [editId, setEditId] = useState("");
-  useEffect(() => { setEditId(new URLSearchParams(window.location.search).get("edit") || ""); }, []);
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    setEditId(params.get("edit") || "");
+    if (params.get("type") === "found") setForm((current) => ({ ...current, item_type: "found" }));
+  }, []);
   const editing = Boolean(editId);
   const [error, setError] = useState("");
   const [photo, setPhoto] = useState("");
@@ -87,13 +91,10 @@ export default function ReportPage() {
 
   return (
     <Box sx={{ maxWidth: 760, mx: "auto", p: { xs: 2, md: 5 } }}>
-      <Typography variant="overline" color="primary">
-        {editing ? "EDIT YOUR REPORT" : "COMMUNITY REPORT"}
+      <Typography variant="h3">
+        {editing ? "Edit your report" : "Report an item"}
       </Typography>
-      <Typography variant="h3" fontWeight={800}>
-        {editing ? "Edit your report" : "Report an Item"}
-      </Typography>
-      <Typography color="text.secondary" mb={4}>
+      <Typography color="text.secondary" sx={{ mb: 4 }}>
         {editing ? "Update the details so the community sees the most accurate information." : "Help return lost belongings to their owners."}
       </Typography>
 
