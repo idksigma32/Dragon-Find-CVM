@@ -32,9 +32,6 @@ importers:
       '@supabase/supabase-js':
         specifier: latest
         version: 2.120.1
-      clsx:
-        specifier: latest
-        version: 2.1.1
       lucide-react:
         specifier: latest
         version: 1.94.0(@types/react@19.3.0)(react@19.3.1)
