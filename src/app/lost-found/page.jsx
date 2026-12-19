@@ -47,11 +47,11 @@ export default function LostFoundDashboard() {
             Track belongings reported across campus.
           </Typography>
         </Box>
-        <Stack direction="row" spacing={1} alignItems="center">
+        <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
           <Button component={Link} href="/browse" variant="outlined"
             startIcon={<Search />}>Browse</Button>
           <Button component={Link} href="/report" variant="contained"
-            startIcon={<Add />}>Report Item</Button>
+            startIcon={<Add />}>Report item</Button>
         </Stack>
       </Stack>
 
@@ -61,7 +61,7 @@ export default function LostFoundDashboard() {
             <Card sx={{ height: "100%" }}>
               <CardContent>
                 <Box sx={{ color: s.color }}>{s.icon}</Box>
-                <Typography variant="h3" fontWeight={800} mt={2}>
+                <Typography variant="h3" sx={{ mt: 2 }}>
                   {s.value}
                 </Typography>
                 <Typography color="text.secondary">{s.label}</Typography>
@@ -71,13 +71,13 @@ export default function LostFoundDashboard() {
         ))}
       </Grid>
 
-      <Grid container spacing={3} mt={2}>
+      <Grid container spacing={3} sx={{ mt: 2 }}>
         <Grid size={{ xs: 12, md: 7 }}>
           <Card sx={{ p: 3, height: "100%" }}>
-            <Typography variant="h6" fontWeight={700}>
-              Report Breakdown
+            <Typography variant="h6">
+              Report breakdown
             </Typography>
-            <Typography color="text.secondary" mb={3}>
+            <Typography color="text.secondary" sx={{ mb: 3 }}>
               Lost versus found reports
             </Typography>
 
@@ -85,10 +85,10 @@ export default function LostFoundDashboard() {
               { name: "Lost", count: lost.length, color: "warning" },
               { name: "Found", count: found.length, color: "success" }
             ].map(row => (
-              <Box key={row.name} mb={3}>
-                <Stack direction="row" justifyContent="space-between" mb={1}>
+              <Box key={row.name} sx={{ mb: 3 }}>
+                <Stack direction="row" sx={{ justifyContent: "space-between", mb: 1 }}>
                   <Typography>{row.name}</Typography>
-                  <Typography fontWeight={700}>{row.count}</Typography>
+                  <Typography sx={{ fontWeight: 700 }}>{row.count}</Typography>
                 </Stack>
                 <LinearProgress
                   variant="determinate"
@@ -103,13 +103,13 @@ export default function LostFoundDashboard() {
 
         <Grid size={{ xs: 12, md: 5 }}>
           <Card sx={{ p: 3, height: "100%" }}>
-            <Stack direction="row" alignItems="center" spacing={1}>
+            <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
               <AutoAwesome color="primary" />
-              <Typography variant="h6" fontWeight={700}>
-                Suggested Matches
+              <Typography variant="h6">
+                Suggested matches
               </Typography>
             </Stack>
-            <Typography color="text.secondary" my={2}>
+            <Typography color="text.secondary" sx={{ my: 2 }}>
               Possible connections between lost and found reports.
             </Typography>
 
@@ -118,8 +118,8 @@ export default function LostFoundDashboard() {
                 No potential matches yet.
               </Typography>
             ) : matches.slice(0, 3).map((m, index) => (
-              <Box key={index} sx={{ py: 1.5, borderBottom: "1px solid #eee" }}>
-                <Typography fontWeight={600}>{m.lost.title}</Typography>
+              <Box key={index} sx={{ py: 1.5, borderBottom: 1, borderColor: "divider" }}>
+                <Typography sx={{ fontWeight: 700 }}>{m.lost.title}</Typography>
                 <Typography variant="body2" color="text.secondary">
                   Possible match: {m.found.title}
                 </Typography>
@@ -131,12 +131,12 @@ export default function LostFoundDashboard() {
         </Grid>
       </Grid>
 
-      <Stack direction="row" justifyContent="space-between"
-        alignItems="center" mt={6} mb={3}>
-        <Typography variant="h5" fontWeight={800}>
-          Recent Reports
+      <Stack direction="row" sx={{ justifyContent: "space-between",
+        alignItems: "center", mt: 6, mb: 3 }}>
+        <Typography variant="h5">
+          Recent reports
         </Typography>
-        <Button component={Link} href="/browse">View All</Button>
+        <Button component={Link} href="/browse">View all</Button>
       </Stack>
 
       <Grid container spacing={3}>
