@@ -5,7 +5,7 @@
 - Next.js App Router pages render Material UI client interfaces.
 - `src/lib/mock-store.js` is the single browser-persistent data boundary. It broadcasts `findit-data-changed` so open pages refresh together.
 - `src/lib/mock-domain.mjs` contains pure matching, visibility, permission, and state-transition rules that can be reused by server actions later.
-- Supabase browser/server preparation remains isolated under `src/lib/supabase/`; it is not required by demo mode.
+- The Supabase browser client is isolated under `src/lib/supabase/`, and `middleware.js` refreshes the session. Neither is required by demo mode.
 
 ## Future data model
 
