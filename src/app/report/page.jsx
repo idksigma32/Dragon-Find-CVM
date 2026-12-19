@@ -115,8 +115,8 @@ export default function ReportPage() {
               placeholder="Example: Black Hydro Flask" />
 
             <FormControl fullWidth required>
-              <InputLabel>Category</InputLabel>
-              <Select name="category" label="Category"
+              <InputLabel id="category-label">Category</InputLabel>
+              <Select labelId="category-label" name="category" label="Category"
                 value={form.category} onChange={update}>
                 {categories.map(c => (
                   <MenuItem key={c} value={c}>{c}</MenuItem>
