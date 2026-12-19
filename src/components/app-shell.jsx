@@ -20,6 +20,7 @@ function ShellMain({ children }) {
       component="main"
       sx={{
         ml: { xs: 0, md: collapsed ? "76px" : "252px" },
+        pt: { xs: 7, md: 0 }, // clear the fixed menu button
         minHeight: "100vh",
         transition: "margin 180ms ease",
       }}
