@@ -118,13 +118,13 @@ export function Navbar() {
     <Box sx={{ display: "flex", alignItems: "center", justifyContent: collapsed ? "center" : "space-between", minHeight: 58, px: 1 }}>
       <Link href="/" style={{ display: "flex", alignItems: "center", gap: 10, textDecoration: "none", color: "inherit" }}>
         <Box sx={{ display: "grid", placeItems: "center", width: 38, height: 38, borderRadius: 2.5, bgcolor: "primary.main", color: "primary.contrastText" }}><Explore /></Box>
-        {!collapsed && <Typography variant="h6" fontWeight={800}>FindIt</Typography>}
+        {!collapsed && <Typography variant="h6">FindIt</Typography>}
       </Link>
       {!mobile && <IconButton size="small" onClick={() => setCollapsed(!collapsed)} aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}>{collapsed ? <ChevronRight /> : <ChevronLeft />}</IconButton>}
     </Box>
     <Divider sx={{ my: 1.5 }} />
     {groups.map((group) => <Box key={group.label} sx={{ mb: 1 }}>
-      {!collapsed && <Typography variant="caption" color="text.secondary" sx={{ px: 1.5, mt: 1, mb: 1, display: "block", fontWeight: 700, textTransform: "uppercase", letterSpacing: ".08em" }}>{group.label}</Typography>}
+      {!collapsed && <Typography variant="caption" color="text.secondary" sx={{ px: 1.5, mt: 1, mb: 1, display: "block", fontWeight: 700 }}>{group.label}</Typography>}
       <List disablePadding>{group.links.map((link) => <NavItem key={link.label} link={link} active={pathname === link.href || (link.href !== "/" && pathname.startsWith(`${link.href}/`))} collapsed={collapsed} close={() => setOpen(false)} badge={link.badgeKey === "notifications" ? unread : 0} />)}</List>
     </Box>)}
     <Box sx={{ mt: "auto" }}>
