@@ -13,7 +13,8 @@ test.beforeEach(async ({ page }) => {
   await reset(page);
 });
 
-test("sidebar navigates, collapses, and persists the preference", async ({ page }) => {
+test("sidebar navigates, collapses, and persists the preference", async ({ page, isMobile }) => {
+  test.skip(isMobile, "no persistent sidebar on mobile; covered by the drawer test");
   await page.goto("/");
   await expect(page.getByText("FindIt").first()).toBeVisible();
   await page.getByRole("link", { name: "Browse items" }).click();
@@ -71,9 +72,9 @@ test("claim can be submitted and withdrawn", async ({ page }) => {
   await page.getByLabel("Ownership details").fill("A unique private sticker is on the cap.");
   await page.getByRole("button", { name: "Submit Claim" }).click();
   await page.goto("/claims");
-  await expect(page.getByText("pending")).toBeVisible();
+  await expect(page.getByText("pending", { exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Withdraw pending claim" }).click();
-  await expect(page.getByText("withdrawn")).toBeVisible();
+  await expect(page.getByText("withdrawn", { exact: true })).toBeVisible();
 });
 
 test("settings reset and notification controls are available", async ({ page }) => {
