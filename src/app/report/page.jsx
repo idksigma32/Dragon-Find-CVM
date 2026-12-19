@@ -102,8 +102,8 @@ export default function ReportPage() {
         <Box component="form" onSubmit={submit}>
           <Stack spacing={3}>
             <FormControl fullWidth>
-              <InputLabel>Report Type</InputLabel>
-              <Select name="item_type" value={form.item_type}
+              <InputLabel id="type-label">Report Type</InputLabel>
+              <Select labelId="type-label" name="item_type" value={form.item_type}
                 label="Report Type" onChange={update}>
                 <MenuItem value="lost">I lost something</MenuItem>
                 <MenuItem value="found">I found something</MenuItem>
