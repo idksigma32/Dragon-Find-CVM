@@ -24,7 +24,7 @@ FindIt is a responsive school lost-and-found web app built with Next.js App Rout
    ```
 
 3. Copy `.env.example` to `.env.local` and add a Supabase project URL plus publishable/anon key.
-4. Apply the migration in `supabase/migrations/20251029000000_initial_schema.sql` using the Supabase CLI or SQL editor.
+4. Apply every migration in `supabase/migrations/`, oldest first, using the Supabase CLI or SQL editor.
 5. Start the development server:
 
    ```bash
