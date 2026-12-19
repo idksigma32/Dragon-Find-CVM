@@ -20,7 +20,7 @@ export function createInitialData() {
     profile: { displayName: "Demo Student", email: "student@example.edu", school: "FindIt Demo School", memberSince: "2025-09-01" },
     settings: { notifications: true, matchAlerts: true, sidebarExpanded: true, reducedMotion: false, highContrast: false },
     notifications: [
-      { id: id(), title: "Welcome to FindIt", message: "Browse reports and help reunite your school community.", read: false, created_at: now(), type: "welcome" }
+      { id: id(), title: "Welcome to FindIt", message: "Browse reports and help reunite your school community.", read: false, created_at: demoItems[0].created_at, type: "welcome" } // fixed date: now() differs server vs client and breaks hydration
     ],
     saved: [], recent: [], activity: created.map((item) => ({
       id: id(), type: "report", title: `${item.title} was reported`, message: `${item.item_type === "lost" ? "Lost" : "Found"} near ${item.location}.`, created_at: item.created_at
