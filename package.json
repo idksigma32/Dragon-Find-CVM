@@ -17,7 +17,7 @@
     "@mui/material-nextjs": "^9.5.0",
     "@mui/x-data-grid": "^9.16.0",
     "@supabase/ssr": "0.12.7",
-    "@supabase/supabase-js": "latest",
+    "@supabase/supabase-js": "2.120.1",
     "lucide-react": "latest",
     "next": "latest",
     "react": "latest",

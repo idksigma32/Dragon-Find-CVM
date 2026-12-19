@@ -30,7 +30,7 @@ importers:
         specifier: 0.12.7
         version: 0.12.7(@supabase/supabase-js@2.120.1)
       '@supabase/supabase-js':
-        specifier: latest
+        specifier: 2.120.1
         version: 2.120.1
       lucide-react:
         specifier: latest
