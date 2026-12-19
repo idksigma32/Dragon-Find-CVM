@@ -9,6 +9,7 @@ import {
   Stack, TextField, Typography
 } from "@mui/material";
 import { useMockData, addClaim, toggleSaved, trackRecent } from "@/lib/mock-store";
+import { ClaimTag, claimTagCardSx } from "@/components/items/claim-tag";
 
 export default function ItemDetails({ params }) {
   const { id } = use(params);
@@ -52,7 +53,7 @@ export default function ItemDetails({ params }) {
         Back to Browse
       </Button>
 
-      <Card sx={{ p: { xs: 3, md: 5 } }}>
+      <Card sx={{ p: { xs: 3, md: 5 }, ...claimTagCardSx }}>
         <Stack direction={{ xs: "column", md: "row" }} spacing={4}>
           <Box sx={{ flex: 1 }}>
             {item.image_url ? (
@@ -61,7 +62,7 @@ export default function ItemDetails({ params }) {
                 sx={{ width: "100%", borderRadius: 3, maxHeight: 350,
                   objectFit: "cover" }} />
             ) : (
-              <Box sx={{ height: 300, bgcolor: "secondary.light",
+              <Box sx={{ height: 300, bgcolor: "secondary.light", color: "secondary.contrastText",
                 borderRadius: 3, display: "grid", placeItems: "center" }}>
                 No photo
               </Box>
@@ -69,7 +70,8 @@ export default function ItemDetails({ params }) {
           </Box>
 
           <Box sx={{ flex: 1 }}>
-            <Stack direction="row" spacing={1} mb={2} alignItems="center">
+            <ClaimTag id={item.id} />
+            <Stack direction="row" spacing={1} sx={{ mb: 2, alignItems: "center" }}>
               <Chip label={item.item_type} color={
                 item.item_type === "lost" ? "warning" : "success"
               } />
@@ -77,16 +79,16 @@ export default function ItemDetails({ params }) {
               <Button size="small" onClick={() => toggleSaved(id)}>{isSaved ? "Saved" : "Save item"}</Button>
             </Stack>
 
-            <Typography variant="h4" fontWeight={800}>
+            <Typography variant="h4">
               {item.title}
             </Typography>
-            <Typography color="text.secondary" mt={2}>
+            <Typography color="text.secondary" sx={{ mt: 2 }}>
               {item.description}
             </Typography>
 
-            <Typography mt={3}><b>Category:</b> {item.category}</Typography>
-            <Typography mt={1}><b>Location:</b> {item.location}</Typography>
-            <Typography mt={1}>
+            <Typography sx={{ mt: 3 }}><b>Category:</b> {item.category}</Typography>
+            <Typography sx={{ mt: 1 }}><b>Location:</b> {item.location}</Typography>
+            <Typography sx={{ mt: 1 }}>
               <b>Reported:</b> {new Date(item.created_at).toLocaleDateString()}
             </Typography>
 
@@ -104,12 +106,12 @@ export default function ItemDetails({ params }) {
       </Card>
 
       <Card sx={{ p: 4, mt: 3 }}>
-        <Typography variant="h6" fontWeight={700} mb={2}>
-          Status History
+        <Typography variant="h6" sx={{ mb: 2 }}>
+          Status history
         </Typography>
         {(item.history || []).map((h, i) => (
           <Box key={i} sx={{ borderLeft: "3px solid", borderColor: "primary.main", pl: 2, mb: 2 }}>
-            <Typography fontWeight={600}>{h.text}</Typography>
+            <Typography sx={{ fontWeight: 700 }}>{h.text}</Typography>
             <Typography variant="caption" color="text.secondary">
               {new Date(h.date).toLocaleString()}
             </Typography>
@@ -120,7 +122,7 @@ export default function ItemDetails({ params }) {
       <Dialog open={open} onClose={() => setOpen(false)} fullWidth>
         <DialogTitle>Request Ownership Verification</DialogTitle>
         <DialogContent>
-          <Typography color="text.secondary" mb={2}>
+          <Typography color="text.secondary" sx={{ mb: 2 }}>
             Describe something unique about the item that only its owner
             would know. This information should be reviewed privately by staff.
           </Typography>
