@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   Box, Card, Button, Grid, Stack,
   TextField, Typography, MenuItem, Chip
@@ -15,6 +15,7 @@ export default function BrowsePage() {
   const [query, setQuery] = useState("");
   const [type, setType] = useState("all");
   const [category, setCategory] = useState("all");
+  useEffect(() => { setQuery(new URLSearchParams(window.location.search).get("q") || ""); }, []);
 
   const categories = [
     "all", ...new Set(items.map(i => i.category))
@@ -33,13 +34,10 @@ export default function BrowsePage() {
 
   return (
     <Box sx={{ maxWidth: 1280, mx: "auto", p: { xs: 2, md: 5 } }}>
-      <Typography variant="overline" color="primary">
-        FIND YOUR BELONGINGS
+      <Typography variant="h3">
+        Browse items
       </Typography>
-      <Typography variant="h3" fontWeight={800}>
-        Browse Items
-      </Typography>
-      <Typography color="text.secondary" mb={4}>
+      <Typography color="text.secondary" sx={{ mb: 4 }}>
         Search lost and found reports around campus.
       </Typography>
 
@@ -78,12 +76,12 @@ export default function BrowsePage() {
         </Grid>
       </Card>
 
-      <Stack direction="row" justifyContent="space-between"
-        alignItems="center" mb={3}>
-        <Typography fontWeight={700}>
-          {filtered.length} Items
+      <Stack direction="row" sx={{ justifyContent: "space-between",
+        alignItems: "center", mb: 3 }}>
+        <Typography sx={{ fontWeight: 700 }}>
+          {filtered.length} items
         </Typography>
-        <Chip label="Demo Mode" color="primary" variant="outlined" />
+        <Chip label="Demo mode" color="primary" variant="outlined" />
       </Stack>
 
       <Grid container spacing={3}>
@@ -97,7 +95,7 @@ export default function BrowsePage() {
       {filtered.length === 0 && (
         <Card sx={{ p: 6, mt: 3, textAlign: "center" }}>
           <Typography variant="h6">No items found</Typography>
-          <Typography color="text.secondary" mb={2}>
+          <Typography color="text.secondary" sx={{ mb: 2 }}>
             Try changing your filters.
           </Typography>
           <Button onClick={() => {
