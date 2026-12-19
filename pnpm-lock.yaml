@@ -33,7 +33,7 @@ importers:
         specifier: 2.120.1
         version: 2.120.1
       lucide-react:
-        specifier: latest
+        specifier: 1.94.0
         version: 1.94.0(@types/react@19.3.0)(react@19.3.1)
       next:
         specifier: latest

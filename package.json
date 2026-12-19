@@ -18,7 +18,7 @@
     "@mui/x-data-grid": "^9.16.0",
     "@supabase/ssr": "0.12.7",
     "@supabase/supabase-js": "2.120.1",
-    "lucide-react": "latest",
+    "lucide-react": "1.94.0",
     "next": "latest",
     "react": "latest",
     "react-dom": "latest"
