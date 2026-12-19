@@ -9,7 +9,8 @@ FindIt is a responsive school lost-and-found web app built with Next.js App Rout
 - Authenticated report form with image upload support
 - Student dashboard for personal reports
 - Shared authentication form for sign in and sign up
-- Supabase SSR browser/server clients and auth session refresh middleware
+- Supabase SSR browser client and auth session refresh middleware
+- "Claim tag" design with light and dark themes
 - RLS-protected profiles, items, claims, and private item-image storage
 - Material UI components for navigation, forms, dialogs, cards, tabs, responsive drawers, skeletons, alerts, and data tables
 
