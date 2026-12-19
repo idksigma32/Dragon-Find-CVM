@@ -1,15 +1,7 @@
+/* MUI must sit above Tailwind's preflight and below its utilities */
+@layer theme, base, mui, components, utilities;
 @import "tailwindcss";
 
 * { box-sizing: border-box; }
-body {
-  margin: 0;
-  background: #f7f7f5;
-  font-family: var(--font-plus-jakarta), Arial, sans-serif;
-}
-button, a, input, select, textarea { transition: all 160ms ease; }
-.soft-grid {
-  background-image: linear-gradient(rgba(242, 140, 40, .045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(242, 140, 40, .045) 1px, transparent 1px);
-  background-size: 32px 32px;
-}
+body { margin: 0; }
 .text-balance { text-wrap: balance; }
