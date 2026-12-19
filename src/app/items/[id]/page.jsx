@@ -24,9 +24,11 @@ export default function ItemDetails({ params }) {
     c => c.item_id === id && c.status === "pending"
   );
 
+  // Depend on existence, not the object: trackRecent reloads the store, which makes a new `item` each time.
+  const exists = Boolean(item);
   useEffect(() => {
-    if (item) trackRecent(id);
-  }, [id, item]);
+    if (exists) trackRecent(id);
+  }, [id, exists]);
 
   if (!item) return (
     <Box sx={{ p: 8, textAlign: "center" }}>
