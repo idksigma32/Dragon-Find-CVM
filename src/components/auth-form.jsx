@@ -31,6 +31,6 @@ export function AuthForm({ mode = "sign-in" }) {
     {["email", "password", ...(isSignUp ? ["confirm"] : [])].map((name) => <TextField key={name} name={name} label={name === "email" ? "Email address" : name === "confirm" ? "Confirm password" : "Password"} type={name === "email" ? "email" : "password"} required value={form[name]} onChange={update} placeholder={name === "email" ? "you@school.edu" : "At least 6 characters"} InputProps={{ startAdornment: <InputAdornment position="start">{adornments[name]}</InputAdornment> }} />)}
     {message && <Alert severity={message.severity}>{message.text}</Alert>}
     <Button type="submit" variant="contained" size="large" disabled={loading}>{loading ? <CircularProgress size={22} color="inherit" /> : isSignUp ? "Create account" : "Sign in"}</Button>
-    <Typography variant="body2" textAlign="center" color="text.secondary">{isSignUp ? "Already have an account?" : "New to FindIt?"} <Link href={isSignUp ? "/sign-in" : "/sign-up"} style={{ color: "inherit", fontWeight: 700 }}>{isSignUp ? "Sign in" : "Create an account"}</Link></Typography>
+    <Typography variant="body2" sx={{ textAlign: "center", color: "text.secondary" }}>{isSignUp ? "Already have an account?" : "New to FindIt?"} <Link href={isSignUp ? "/sign-in" : "/sign-up"} style={{ color: "inherit", fontWeight: 700 }}>{isSignUp ? "Sign in" : "Create an account"}</Link></Typography>
   </Box></Paper>;
 }
