@@ -29,22 +29,19 @@ export default function LostFoundDashboard() {
   );
 
   const stats = [
-    { label: "Total Reports", value: visibleItems.length, icon: <Inventory2 />, color: "primary.main" },
-    { label: "Lost Items", value: lost.length, icon: <Help />, color: "warning.main" },
-    { label: "Found Items", value: found.length, icon: <Search />, color: "#2563EB" },
-    { label: "Returned", value: returned.length, icon: <CheckCircle />, color: "#16A34A" }
+    { label: "Total reports", value: visibleItems.length, icon: <Inventory2 />, color: "primary.main" },
+    { label: "Lost items", value: lost.length, icon: <Help />, color: "warning.main" },
+    { label: "Found items", value: found.length, icon: <Search />, color: "success.main" },
+    { label: "Returned", value: returned.length, icon: <CheckCircle />, color: "primary.main" }
   ];
 
   return (
     <Box component="main" sx={{ maxWidth: 1280, mx: "auto", p: { xs: 2, md: 5 } }}>
       <Stack direction={{ xs: "column", md: "row" }}
-        justifyContent="space-between" gap={2} mb={5}>
+        sx={{ justifyContent: "space-between", gap: 2, mb: 5 }}>
         <Box>
-          <Typography variant="overline" color="primary">
-            SCHOOL OVERVIEW
-          </Typography>
-          <Typography variant="h3" fontWeight={800}>
-            Lost & Found Dashboard
+          <Typography variant="h3">
+            Lost and found overview
           </Typography>
           <Typography color="text.secondary">
             Track belongings reported across campus.
