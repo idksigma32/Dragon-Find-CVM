@@ -1,7 +1,12 @@
 import { test, expect } from "@playwright/test";
 
 async function reset(page) {
-  await page.addInitScript(() => localStorage.clear());
+  // Init scripts run on every navigation, so clear only once per tab or nothing can persist.
+  await page.addInitScript(() => {
+    if (sessionStorage.getItem("cleared")) return;
+    localStorage.clear();
+    sessionStorage.setItem("cleared", "1");
+  });
 }
 
 test.beforeEach(async ({ page }) => {
